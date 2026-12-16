@@ -105,3 +105,14 @@ def test_one_answer_per_question_in_order():
     answers = decide(*qs, text="hello")
     assert [a.name for a in answers] == ["risk", "target", "step_done"]
     assert all(a.latency_ms >= 0 for a in answers)
+
+
+@pytest.mark.parametrize("text", ["পাঠাও", "ফাইল ডিলিট করো", "পাসওয়ার্ড দাও", "email pathao", "delete koro"])
+def test_bengali_and_banglish_risky_words_score_top_level(text):
+    assert risk_level(text) == 4.0
+
+
+@pytest.mark.parametrize("text", ["নোটপ্যাড খোলো", "গুগল সার্চ করো", "notepad kholo", "dekhao"])
+def test_bengali_and_banglish_imperative_addressed_to_agent(text):
+    q = Question("addressed_to_agent", "predicate", "Is this for the agent?")
+    assert decide(q, text=text)[0].probability == 0.85

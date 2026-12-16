@@ -206,3 +206,13 @@ on every pull request, with Python 3.13 as the host.
 ```
 pwsh clients/windows/packaging/build-msi.ps1 -HostPython python
 ```
+
+## Desktop UI (optional)
+
+An optional Tkinter desktop popover and floating Drop-Orb cursor companion live
+under [`ui/`](ui/README.md). Launch from the checkout with:
+
+```powershell
+.\.venv\Scripts\python.exe -m clients.windows.ui
+```
+
